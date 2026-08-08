@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import Link from "next/link";
+import { randomBytes } from "crypto";
 
 const LoginForm = () => {
   const router = useRouter();
@@ -70,85 +71,120 @@ const LoginForm = () => {
     }
   };
 
+  const guestLogin = () => {
+    setSuccess("Login Successful");
+    setIsLoading(true);
+
+    setTimeout(() => {
+      setSuccess("");
+      localStorage.removeItem("authToken");
+      localStorage.removeItem("first_name");
+      localStorage.removeItem("last_name");
+      localStorage.removeItem("email");
+
+      localStorage.setItem("authToken", "23448885399388");
+      localStorage.setItem("first_name", "Guest");
+      localStorage.setItem("last_name", "Guest");
+      localStorage.setItem("email", "Guest@guest.com");
+
+      router.push("/dashboard");
+      setIsLoading(false);
+    }, 2000);
+  };
+
   return (
-    <div className="bg-white dark:bg-slate-800 p-8 rounded-lg shadow-md flex flex-col items-start gap-8 ">
-      <div className="text-center w-full ">
-        <h1 className="text-2xl font-bold mb-3 ">Welcome Back</h1>
-        <p className="text-neutral-400 ">
-          Sign in to manage multi-service counter operations
-        </p>
-      </div>
-      {error && (
-        <div className="w-full p-3 text-sm text-red-600 bg-red-100 dark:bg-red-900/30 dark:text-red-400 rounded-md">
-          {error}
+    <div className="bg-white dark:bg-slate-800 p-8 rounded-lg shadow-md flex flex-col items-start ">
+      <div className="flex flex-col gap-8 pb-4">
+        <div className="text-center w-full ">
+          <h1 className="text-2xl font-bold mb-3 ">Welcome Back</h1>
+          <p className="text-neutral-400 ">
+            Sign in to manage multi-service counter operations
+          </p>
         </div>
-      )}
-      {success && (
-        <div className="w-96 p-3 text-sm text-emerald-600 bg-emerald-100 dark:bg-emerald-600/30 dark:text-white rounded-md">
-          {success}
-        </div>
-      )}
-      <form onSubmit={submitForm} className="w-full">
-        <div>
-          <label className="block mb-2 text-md font-medium " htmlFor="email">
-            <span className="text-red-500">*</span> Email Address:
-          </label>
-          <input
-            type="email"
-            name="email"
-            value={formData.email}
-            onChange={handleChange}
-            className="py-1.5 px-2.5 w-full rounded-md outline-0 border border-blue-400 dark:border-gray-400 focus:shadow-[0_0_4px] focus:shadow-blue-400 dark:focus:shadow-gray-400 duration-300 "
-            placeholder="chritinagabriel@gmail.com"
-            required
-          />
-        </div>
-        <div>
-          <label className="block my-2 text-md font-medium " htmlFor="password">
-            <span className="text-red-500">*</span> Password:
-          </label>
-          <input
-            name="password"
-            type={showPassword ? "text" : "password"}
-            value={formData.password}
-            onChange={handleChange}
-            placeholder="********"
-            className="py-1.5 px-2.5 w-full rounded-md outline-0 border border-blue-400 dark:border-gray-400 focus:shadow-[0_0_4px] focus:shadow-blue-400 dark:focus:shadow-gray-400 duration-300 mb-2"
-            required
-          />
-          <button
-            onClick={() => setShowPassword(!showPassword)}
-            type="button"
-            className="text-blue-900 dark:text-blue-600 text-sm cursor-pointer mb-3 "
-          >
-            {showPassword ? "Hide Password" : "Show Password"}
-          </button>
-        </div>
-        <div className="flex w-full items-center justify-between ">
-          <div className="flex items-center gap-2 ">
-            <input type="checkbox" required /> Remember Me
+        {error && (
+          <div className="w-full p-3 text-sm text-red-600 bg-red-100 dark:bg-red-900/30 dark:text-red-400 rounded-md">
+            {error}
           </div>
-          <Link
-            href={"/forgot-password"}
-            className="text-blue-900 dark:text-blue-600 text-sm "
-          >
-            Forgot Password
-          </Link>
-        </div>
-        <div className="mt-6 ">
-          <button
-            type="submit"
-            className={
-              isLoading
-                ? "w-full text-center rounded-md bg-blue-900 dark:bg-blue-600 cursor-not-allowed py-2 opacity-80 text-white  "
-                : "w-full text-center rounded-md bg-blue-900 dark:bg-blue-600 cursor-pointer py-2 text-white  "
-            }
-            disabled={isLoading}
-          >
-            {isLoading ? "Verifying Credentials" : "Sign In"}
-          </button>
-        </div>
-      </form>
+        )}
+        {success && (
+          <div className="w-96 p-3 text-sm text-emerald-600 bg-emerald-100 dark:bg-emerald-600/30 dark:text-white rounded-md">
+            {success}
+          </div>
+        )}
+        <form onSubmit={submitForm} className="w-full">
+          <div>
+            <label className="block mb-2 text-md font-medium " htmlFor="email">
+              <span className="text-red-500">*</span> Email Address:
+            </label>
+            <input
+              type="email"
+              name="email"
+              value={formData.email}
+              onChange={handleChange}
+              className="py-1.5 px-2.5 w-full rounded-md outline-0 border border-blue-400 dark:border-gray-400 focus:shadow-[0_0_4px] focus:shadow-blue-400 dark:focus:shadow-gray-400 duration-300 "
+              placeholder="chritinagabriel@gmail.com"
+              required
+            />
+          </div>
+          <div>
+            <label
+              className="block my-2 text-md font-medium "
+              htmlFor="password"
+            >
+              <span className="text-red-500">*</span> Password:
+            </label>
+            <input
+              name="password"
+              type={showPassword ? "text" : "password"}
+              value={formData.password}
+              onChange={handleChange}
+              placeholder="********"
+              className="py-1.5 px-2.5 w-full rounded-md outline-0 border border-blue-400 dark:border-gray-400 focus:shadow-[0_0_4px] focus:shadow-blue-400 dark:focus:shadow-gray-400 duration-300 mb-2"
+              required
+            />
+            <button
+              onClick={() => setShowPassword(!showPassword)}
+              type="button"
+              className="text-blue-900 dark:text-blue-600 text-sm cursor-pointer mb-3 "
+            >
+              {showPassword ? "Hide Password" : "Show Password"}
+            </button>
+          </div>
+          <div className="flex w-full items-center justify-between ">
+            <div className="flex items-center gap-2 ">
+              <input type="checkbox" required /> Remember Me
+            </div>
+            <Link
+              href={"/forgot-password"}
+              className="text-blue-900 dark:text-blue-600 text-sm "
+            >
+              Forgot Password
+            </Link>
+          </div>
+          <div className="mt-6 ">
+            <button
+              type="submit"
+              className={
+                isLoading
+                  ? "w-full text-center rounded-md bg-blue-900 dark:bg-blue-600 cursor-not-allowed py-2 opacity-80 text-white  "
+                  : "w-full text-center rounded-md bg-blue-900 dark:bg-blue-600 cursor-pointer py-2 text-white  "
+              }
+              disabled={isLoading}
+            >
+              {isLoading ? "Verifying Credentials" : "Sign In"}
+            </button>
+          </div>
+        </form>
+      </div>
+      <div className="w-full py-3 border-t border-neutral-700">
+        <button
+          onClick={guestLogin}
+          disabled={isLoading}
+          className="w-full py-2 rounded-md font-medium border border-neutral-700 cursor-pointer hover:bg-neutral-100 ease-in-out duration-300 "
+        >
+          Sign In As Guest
+        </button>
+      </div>
     </div>
   );
 };
