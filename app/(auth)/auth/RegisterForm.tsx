@@ -193,7 +193,7 @@ const RegisterForm = () => {
                 : "w-full text-center rounded-md bg-blue-900 dark:bg-blue-600 cursor-pointer py-2 text-white  "
             }
           >
-            {isLoading ? "Creating Account" : "Create Account"}
+            {isLoading ? "Creating Account..." : "Create Account"}
           </button>
         </div>
       </form>

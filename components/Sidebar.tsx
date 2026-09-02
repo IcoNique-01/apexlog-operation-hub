@@ -96,7 +96,6 @@ const Sidebar = () => {
               onClick={logOut}
               className="flex items-center gap-2 cursor-pointer"
             >
-              {" "}
               <LogOut /> Log out
             </button>
           </CommandItem>

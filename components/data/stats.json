@@ -19,12 +19,5 @@
     "value": "--",
     "subtext": "Parcel dispatches logged",
     "icon": "Truck"
-  },
-  {
-    "id": 4,
-    "title": "Active Customers",
-    "value": "--",
-    "subtext": "Registered database profiles",
-    "icon": "Users"
   }
 ]

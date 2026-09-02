@@ -116,7 +116,7 @@ const MyDashboard = () => {
       <h2 className="font-medium text-gray-500 dark:text-gray-300 text-md mb-4">
         Welcome, {last_name} {first_name}
       </h2>
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 items-center gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 items-center gap-4">
         {recordFile.map((subs) => (
           <DashboardCards key={subs.id} recordFile={subs} />
         ))}

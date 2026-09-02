@@ -151,8 +151,8 @@ const Search = () => {
                         <span
                           className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium border ${
                             isCourier
-                              ? "bg-amber-50 border-amber-200 text-amber-700 dark:bg-amber-950/30 dark:border-amber-900/50 dark:text-amber-400"
-                              : "bg-teal-50 border-teal-200 text-teal-700 dark:bg-teal-950/30 dark:border-teal-900/50 dark:text-teal-400"
+                              ? "bg-purple-100 dark:bg-purple-900 dark:text-purple-200 text-purple-900 border border-purple-300 dark:border-purple-200"
+                              : "bg-emerald-100 dark:bg-emerald-900 dark:text-emerald-200 text-emerald-900 border border-emerald-300 dark:border-emerald-200 "
                           }`}
                         >
                           {item.service_type}
